@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nervous-dubinsky-5afc805e2b-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-415ca8-coll-57f4d8cf94444c56a7b0ba992aa16bf4/ # e.g. /infallible-naveen-... nervous-dubinsky-5afc805e2b/
+  scaleTargetRef:
+    name: nervous-dubinsky-5afc805e2b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nervous-dubinsky-5afc805e2b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

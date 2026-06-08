@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nervous-dubinsky-5afc805e2b-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: nervous-dubinsky-5afc805e2b
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
